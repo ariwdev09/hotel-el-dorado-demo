@@ -734,3 +734,4 @@ em{font-family:var(--f-serif);font-style:italic;font-weight:500}
   .roomservice--wide{flex-direction:column;align-items:flex-start}
   .roomservice--wide .roomservice__cloche{width:84px;height:64px}
 }
+.room__ref{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}

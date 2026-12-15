@@ -12,7 +12,7 @@ Local: `python -m http.server 5540 --directory hotel-el-dorado/sitio` (o "hotel-
 ## Detalles temáticos
 - Carga: el emblema de laurel se dibuja y se **llena de oro fundido**, con polvo de oro flotando.
 - Portada: polvo de oro sobre el video y un sello giratorio con el emblema.
-- Habitaciones: cada cuarto es una **llave con llavero de bronce** (número de ejemplo) y el precio va en un **lingote**.
+- Habitaciones: cada cuarto es una **llave con llavero de bronce** con la D del hotel y el precio va en un **lingote**.
 - Empresas: video de una mina con la **luz del casco minero** que sigue al mouse; descuentos en **monedas de oro**; **calendario de guardia**.
 - Queens: corona, letrero de neón, ecualizador y marcador con la promo del viernes y sábado.
 - Pie: "El Dorado" en letras doradas grandes.
@@ -22,7 +22,7 @@ Local: `python -m http.server 5540 --directory hotel-el-dorado/sitio` (o "hotel-
 - **Queens abierto o cerrado** según su horario de Google, y el día de hoy marcado en la tabla.
 - **Bandeja de Queens**: el cliente arma su pedido con + y lo manda por WhatsApp: a su habitación, para comer ahí, para llevar o para reservar mesa.
 - **Calendario de guardia**: muestra qué días duerme en el hotel y cuándo vuelve.
-- **Llave Dorada**: tarjeta dorada de cliente frecuente con código, nombre y noches acumuladas. Premio de ejemplo: cada 10 noches, una cena en Queens (`PERK_EVERY` en `main.js`).
+- **Llave Dorada**: tarjeta dorada de cliente frecuente con código, nombre y noches acumuladas (sin premio hasta que el hotel defina uno).
 
 ## Reservas
 - El formulario arma el mensaje y abre WhatsApp al **976 000 529** (`WA` en `main.js`).
@@ -33,13 +33,14 @@ Local: `python -m http.server 5540 --directory hotel-el-dorado/sitio` (o "hotel-
 Dirección, teléfono, correos, recepción 24 h, 4,2 ★ con 294 reseñas y su reparto, servicios (wifi, desayuno incluido, cochera, servicio a la habitación, restaurante), horario de Queens, promoción de Queens de 2025, fotos del hotel y de Queens, logo (redibujado como SVG desde el letrero).
 Fuentes y detalles: `../recursos/investigacion.md`.
 
-## De ejemplo (cambiar cuando el hotel confirme)
-- Tipos de habitación, números de cuarto, camas y **todos los precios** (cuartos, planes de comida, descuentos por guardia, carta).
-- El premio de la Llave Dorada (una cena cada 10 noches).
-- Hora de entrada y salida, formas de pago, factura, mascotas, convenios y crédito.
-- Las 4 reseñas son reales (Google, compartidas por el hotel), pero hay que pedir permiso para usarlas.
-- El premio de la Dircetur y los "30 min a Toromocho" los dice el hotel, sin confirmar.
-- Las distancias a Lima, Huancayo y Tarma son aproximadas.
+## Lo que no se muestra hasta que el hotel lo confirme
+La página no tiene notas internas ni etiquetas de "ejemplo" o "por confirmar": se quitó lo que no estaba verificado.
+- Fuera: premio de la Dircetur, "30 min a Toromocho", premio de la Llave Dorada, hora de entrada y salida, formas de pago, mascotas, cancelaciones, crédito a empresas, números de cuarto y platos que no salen en reseñas ni publicaciones.
+- Se mantienen como **referenciales** (dicho así en la página): tipos de cuarto, fotos de cuartos y platos (Unsplash) y precios. Recepción confirma la tarifa por WhatsApp.
+- La carta solo tiene platos mencionados en reseñas o en las publicaciones de Queens: lomo saltado, tallarines, carne, alitas, hamburguesa, sopa, desayuno, caliente y jugo de mango.
+- Las reseñas son reales (Google, compartidas por el hotel en Facebook). Conviene avisar al hotel que se usan.
+- Distancias a Lima, Huancayo y Tarma: aproximadas.
+Cuando el hotel responda `../recursos/preguntas-cliente.md`, se agregan los datos reales.
 
 ## Créditos
 - Fotos de habitaciones y platos: Unsplash (enlazadas).

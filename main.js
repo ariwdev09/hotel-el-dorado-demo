@@ -23,7 +23,7 @@
   /* ---------- Datos (de ejemplo hasta que el hotel confirme) ---------- */
   const ROOMS = [
     { id: 'simple', n: '201', name: 'Simple', price: 90, max: 1, bed: '1 cama de 1½ plaza', size: 'Ideal para el turno', img: U('1631049307264-da0ec9d70304'), desc: 'Para una persona que viene a trabajar: escritorio, cama temperada y silencio.' },
-    { id: 'matrimonial', n: '202', name: 'Matrimonial', price: 120, max: 2, bed: '1 cama de 2 plazas', size: 'La más pedida', img: U('1765423587693-afd93c579a2d'), desc: 'Cama grande y temperada, para parejas o para quien quiere más espacio.' },
+    { id: 'matrimonial', n: '202', name: 'Matrimonial', price: 120, max: 2, bed: '1 cama de 2 plazas', size: 'Para dos', img: U('1765423587693-afd93c579a2d'), desc: 'Cama grande y temperada, para parejas o para quien quiere más espacio.' },
     { id: 'doble', n: '203', name: 'Doble', price: 140, max: 2, bed: '2 camas de 1½ plaza', size: 'Para compañeros', img: U('1743410973740-153f463a74e0'), desc: 'Dos camas separadas: perfecta para dos compañeros de la misma guardia.' },
     { id: 'triple', n: '204', name: 'Triple', price: 180, max: 3, bed: '3 camas', size: 'Cuadrillas y familias', img: U('1790774877815-5358d88f4c52'), desc: 'Tres camas en un solo cuarto, para cuadrillas pequeñas o familias de viaje.' },
     { id: 'ejecutiva', n: '301', name: 'Ejecutiva', price: 160, max: 2, bed: '1 cama de 2 plazas', size: 'Para supervisores', img: U('1668260592478-a6513b0a690e'), desc: 'Más amplia, con mesa de trabajo y televisor grande. Pensada para visitas de empresa.' }
@@ -50,39 +50,27 @@
     { id: 'libre', code: 'Semana', name: '7 noches, sin guardia fija', nights: 7, cycle: 0 }
   ];
   const discount = n => n >= 30 ? .15 : n >= 20 ? .12 : n >= 14 ? .10 : n >= 7 ? .05 : 0;
-  const PERK_EVERY = 10; // ejemplo: cada 10 noches, una cena en Queens
 
   const DISH = '<svg viewBox="0 0 48 48"><path d="M6 32h36M9 32a15 15 0 0 1 30 0M24 13v-3M21 10h6M4 36h40"/></svg>';
   const MENU = [
     { tab: 'Platos de fondo', items: [
-      { n: 'Lomo saltado', p: 30, d: 'Lomo fino al wok con cebolla, tomate y papas fritas. Arroz aparte.', src: 'Lo elogian en las reseñas (S/ 28 en 2019).' },
-      { n: 'Tallarines a la huancaína con lomo', p: 32, d: 'Pasta en crema de ají amarillo con trozos de lomo a la plancha.', img: U('1627207644206-a2040d60ecad', 300), src: 'Sale en la promo de Queens.' },
-      { n: 'Bistec a lo pobre', p: 34, d: 'Bistec, huevo frito, plátano, arroz y papas. Para después del turno.' },
-      { n: 'Trucha frita', p: 28, d: 'Trucha de la sierra central con papas, arroz y ensalada.' },
-      { n: 'Pollo a la plancha', p: 24, d: 'Pechuga con ensalada fresca y papas o arroz.' }
+      { n: 'Lomo saltado', p: 30, d: 'Lomo al wok con cebolla, tomate y papas fritas. Con arroz.' },
+      { n: 'Tallarines a la huancaína con lomo', p: 32, d: 'Pasta en crema de ají amarillo con lomo a la plancha.', img: U('1627207644206-a2040d60ecad', 300) },
+      { n: 'Carne a la plancha', p: 30, d: 'Corte de res con papas y ensalada.' }
     ]},
     { tab: 'Piqueos y hamburguesas', items: [
-      { n: 'Alitas BBQ', p: 26, d: '10 alitas en salsa barbacoa con papas. Para el partido.', img: U('1567620832903-9fc6debc209f', 300), src: 'Sale en la promo de Queens.' },
-      { n: 'Hamburguesa Queens', p: 22, d: 'Carne de res, queso, tocino, lechuga y tomate. Con papas fritas.', img: U('1551782450-a2132b4ba21d', 300), src: 'Sale en la promo de Queens.' },
-      { n: 'Salchipapa especial', p: 16, d: 'Papas fritas, hot dog, huevo y cremas de la casa.' },
-      { n: 'Tequeños con guacamole', p: 18, d: '12 tequeños de queso crocantes.' }
+      { n: 'Alitas BBQ', p: 26, d: 'Alitas en salsa barbacoa con papas. Para el partido.', img: U('1567620832903-9fc6debc209f', 300) },
+      { n: 'Hamburguesa Queens', p: 22, d: 'Carne de res, queso, lechuga y tomate, con papas fritas.', img: U('1551782450-a2132b4ba21d', 300) }
     ]},
-    { tab: 'Sopas calientes', items: [
-      { n: 'Caldo de gallina', p: 18, d: 'El clásico para el frío y la altura, con fideos y papa.' },
-      { n: 'Sopa criolla', p: 18, d: 'Fideos, carne, leche, huevo y un toque de ají panca.', src: 'Sopas a S/ 17 en una reseña de 2019.' },
-      { n: 'Chupe de camarones', p: 32, d: 'Bajo pedido, los fines de semana.' }
+    { tab: 'Sopas', items: [
+      { n: 'Sopa del día', p: 17, d: 'Sopa caliente para el frío. Pregunta cuál hay hoy.' }
     ]},
-    { tab: 'Desayunos', items: [
-      { n: 'Desayuno del huésped', p: 0, d: 'Pan, mantequilla, mermelada, huevos al gusto, jugo y café o mate. Incluido con tu cuarto.', img: U('1533987316049-f862f4a9af19', 300) },
-      { n: 'Desayuno criollo', p: 16, d: 'Tamal o chicharrón con pan, sarza y café.' },
-      { n: 'Jugo de papaya o surtido', p: 8, d: 'Jugo natural del día.' }
+    { tab: 'Desayuno', items: [
+      { n: 'Desayuno del huésped', p: 0, d: 'Incluido con tu cuarto. En Queens o en tu puerta.', img: U('1533987316049-f862f4a9af19', 300) }
     ]},
     { tab: 'Bebidas', items: [
-      { n: 'Caliente de ron (jarra de 1 litro)', p: 25, d: 'La bebida de la casa para el frío. Gratis los viernes y sábados con 3 platos (promo 2025).', img: U('1542990253-0d0f5be5f0ed', 300) },
-      { n: 'Jugo de mango', p: 9, d: 'Lo mencionan en las reseñas.' },
-      { n: 'Mate de coca o de muña', p: 4, d: 'Ayuda con la altura.' },
-      { n: 'Chicha morada (jarra)', p: 15, d: 'Hecha en casa.' },
-      { n: 'Cerveza nacional', p: 10, d: 'Fría, para el partido.' }
+      { n: 'Caliente (jarra)', p: 25, d: 'La bebida de la casa para el frío.', img: U('1542990253-0d0f5be5f0ed', 300) },
+      { n: 'Jugo de mango', p: 9, d: 'Natural, de los más pedidos.' }
     ]}
   ];
   // Horario de Queens (Google): [abre, cierra] en horas; domingo cerrado. Índice 0 = domingo.
@@ -453,14 +441,14 @@
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
   roomsEl.innerHTML = ROOMS.map(r => `
     <button type="button" class="room" role="radio" data-room="${r.id}" aria-checked="false" data-cursor="Elegir">
-      <span class="fob" aria-hidden="true"><span class="fob__ring"></span><span class="fob__tag"><small>Hab.</small><b>${r.n}</b></span></span>
+      <span class="fob" aria-hidden="true"><span class="fob__ring"></span><span class="fob__tag"><small>El</small><b>D</b></span></span>
       <div class="room__img"><img src="${r.img}" alt="Habitación ${r.name} (foto de referencia)" loading="lazy" width="900" height="675"/>
         <span class="room__badge">${r.size}</span><span class="room__tick">${tick}</span></div>
       <div class="room__body">
         <h3>${r.name}</h3>
         <div class="room__meta"><span>${r.bed}</span><span>Hasta ${r.max} ${r.max > 1 ? 'personas' : 'persona'}</span></div>
         <p class="room__desc">${r.desc}</p>
-        <div class="room__price"><span class="ingot"><b data-price="${r.id}"></b></span><small>por noche</small><span class="tag">ejemplo</span></div>
+        <div class="room__price"><span class="ingot"><b data-price="${r.id}"></b></span><small>por noche</small><span class="room__ref">referencial</span></div>
       </div>
     </button>`).join('');
   const paintRooms = () => {
@@ -468,8 +456,8 @@
     $$('.plan').forEach(b => b.setAttribute('aria-checked', String(b.dataset.plan === state.plan)));
     ROOMS.forEach(r => { $(`[data-price="${r.id}"]`).textContent = soles(nightly(r, state.plan, 1)); });
     const r = roomById(state.hab);
-    $('#pickedName').textContent = `Hab. ${r.n} · ${r.name} · ${PLANS[state.plan].name}`;
-    $('#pickedPrice').innerHTML = `${soles(nightly(r, state.plan, 1))} por noche, 1 persona <span class="tag">ejemplo</span>`;
+    $('#pickedName').textContent = `${r.name} · ${PLANS[state.plan].name}`;
+    $('#pickedPrice').innerHTML = `${soles(nightly(r, state.plan, 1))} por noche, 1 persona`;
   };
   roomsEl.addEventListener('click', e => { const b = e.target.closest('.room'); if (b) { state.hab = b.dataset.room; paintRooms(); } });
   $('#plans').addEventListener('click', e => { const b = e.target.closest('.plan'); if (b) { state.plan = b.dataset.plan; paintRooms(); } });
@@ -486,7 +474,7 @@
       ${off ? `<span class="coin" aria-label="${Math.round(off * 100)} por ciento de descuento">−${Math.round(off * 100)}%</span>` : ''}
       <span class="shift__code">${s.code}</span><span class="shift__name">${s.nights} noches</span>
       <span class="shift__desc">${s.name}</span>
-      <span class="shift__row"><b>${soles(per)}</b><small>por noche · ejemplo</small></span></button>`;
+      <span class="shift__row"><b>${soles(per)}</b><small>por noche</small></span></button>`;
   }).join('');
   const DOW = ['do', 'lu', 'ma', 'mi', 'ju', 'vi', 'sá'];
   const paintCalendar = s => {
@@ -504,7 +492,7 @@
     $$('.shift').forEach(b => b.setAttribute('aria-checked', String(b.dataset.shift === state.shift && +b.dataset.n === state.shiftN)));
     const s = SHIFTS.find(x => x.id === state.shift && x.nights === state.shiftN) || SHIFTS[2];
     $('#shiftName').textContent = `${s.code} · ${s.nights} noches en habitación simple`;
-    $('#shiftPrice').innerHTML = `${soles(totalFor(simple, 'desayuno', 1, s.nights))} en total con desayuno <span class="tag">ejemplo</span>`;
+    $('#shiftPrice').innerHTML = `${soles(totalFor(simple, 'desayuno', 1, s.nights))} en total con desayuno`;
     paintCalendar(s);
   };
   $('#shifts').addEventListener('click', e => { const b = e.target.closest('.shift'); if (b) { state.shift = b.dataset.shift; state.shiftN = +b.dataset.n; paintShift(); } });
@@ -544,7 +532,7 @@
     $('#tray').classList.add('is-on');
     const items = [...tray.values()], q = items.reduce((a, b) => a + b.q, 0), tot = items.reduce((a, b) => a + b.q * b.p, 0);
     $('#trayCount').textContent = q ? `${q} ${q > 1 ? 'platos' : 'plato'}` : 'Vacía: toca + en la carta';
-    $('#trayTotal').innerHTML = q ? `Total aprox. ${soles(tot)} <span class="tag">ejemplo</span>` : 'o elige "Reservar mesa"';
+    $('#trayTotal').innerHTML = q ? `Total aprox. ${soles(tot)}` : 'o elige "Reservar mesa"';
     const m = tMode.value;
     tRoom.hidden = m !== 'cuarto'; tPeople.hidden = m !== 'reserva' && m !== 'mesa'; tTime.hidden = m !== 'reserva';
   }
@@ -697,10 +685,6 @@
     };
     save(c); return c;
   };
-  const perkText = c => {
-    const tot = c.nochesTotal || c.noches || 0, left = PERK_EVERY - (tot % PERK_EVERY);
-    return `Llevas ${tot} ${tot === 1 ? 'noche' : 'noches'} reservadas. Te faltan ${left} para una cena en Queens por cuenta de la casa.`;
-  };
   const paintCard = (c, ids) => {
     $(ids.code).textContent = c.codigo;
     $(ids.name).textContent = c.nombre.split(' ').slice(0, 2).join(' ');
@@ -711,7 +695,7 @@
     const card = $('.goldcard--done');
     card.hidden = !c;
     if (c) paintCard(c, { code: '#doneCodeCard', name: '#doneName', nights: '#doneNights' });
-    $('#doneCode').innerHTML = c ? `Tu Llave Dorada: <b>${c.codigo}</b>. ${perkText(c)} <span class="tag">ejemplo</span>` : 'No guardamos tus datos en este celular.';
+    $('#doneCode').innerHTML = c ? `Tu Llave Dorada: <b>${c.codigo}</b>. Muéstrala o dila en recepción.` : 'No guardamos tus datos en este celular.';
     const nx = c && regById(c.regimen).cycle ? addDays(d.ll, regById(c.regimen).cycle) : null;
     $('#doneNext').textContent = nx ? `La próxima vez la web te propondrá llegar el ${fmtDate(nx)}.` : c ? 'La próxima vez la web te saludará y tendrá tus datos listos.' : '';
     toTop(); paintQuick();
@@ -736,7 +720,6 @@
   const paintAgain = c => {
     $('#againName').textContent = c.nombre.split(' ')[0] + '.';
     paintCard(c, { code: '#againCode', name: '#gcName', nights: '#gcNights' });
-    $('#gcPerk').innerHTML = perkText(c) + ' <span class="tag">ejemplo</span>';
     const r = roomById(c.hab);
     $('#againLast').textContent = `La última vez: ${r.name}, ${PLANS[c.plan].name.toLowerCase()}, ${c.noches} noches desde el ${fmtDate(parse(c.ultima.llegada))}${c.empresa ? ' · ' + c.empresa : ''}.`;
     $('#aLlegada').min = iso(today());
