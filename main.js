@@ -421,7 +421,7 @@
      ========================================================= */
   const paintTemp = (now, min, max) => {
     $('#tempNow').textContent = Math.round(now);
-    $('#tempRange').textContent = `Hoy entre ${Math.round(min)} °C y ${Math.round(max)} °C. A esta altura las noches son frías casi todo el año.`;
+    $('#tempRange').textContent = `Hoy entre ${Math.round(min)} °C y ${Math.round(max)} °C. `;
     const lt = $('#liveTemp'); lt.hidden = false; lt.textContent = `La Oroya ${Math.round(now)} °C`;
     const h = Math.max(6, Math.min(80, ((now + 10) / 35) * 80));
     const m = $('#mercury'); m.setAttribute('y', String(92 - h)); m.setAttribute('height', String(h + 4));
@@ -458,7 +458,7 @@
         <span class="room__badge">${r.size}</span><span class="room__tick">${tick}</span></div>
       <div class="room__body">
         <h3>${r.name}</h3>
-        <div class="room__meta"><span>${r.bed}</span><span>Hasta ${r.max} ${r.max > 1 ? 'personas' : 'persona'}</span><span>Baño propio</span></div>
+        <div class="room__meta"><span>${r.bed}</span><span>Hasta ${r.max} ${r.max > 1 ? 'personas' : 'persona'}</span></div>
         <p class="room__desc">${r.desc}</p>
         <div class="room__price"><span class="ingot"><b data-price="${r.id}"></b></span><small>por noche</small><span class="tag">ejemplo</span></div>
       </div>
@@ -664,6 +664,8 @@
     const d = data(), c = load();
     $('#fSalida').textContent = d.sal ? `Sales el ${fmtDate(d.sal)} · ${d.n} ${d.n > 1 ? 'noches' : 'noche'}` : '';
     $('#sumMsg').textContent = message(d, c?.codigo);
+    $('#sum1').textContent = d.ll ? `${fmtDate(d.ll)} → ${fmtDate(d.sal)} · ${d.n} ${d.n > 1 ? 'noches' : 'noche'}${d.reg.nights ? ' · ' + d.reg.name.toLowerCase() : ''}` : '';
+    $('#sum2').textContent = `${d.room.name} · ${d.people} ${d.people > 1 ? 'personas' : 'persona'} · ${PLANS[d.plan].name}`;
     const off = discount(d.n);
     $('#sumTotal').textContent = `Total aprox.: ${soles(totalFor(d.room, d.plan, d.people, d.n))}${off ? ` (−${Math.round(off * 100)} % por ${d.n} noches)` : ''}`;
   }
@@ -769,8 +771,14 @@
     finish(d, nc);
   });
 
+  // Pasos ya elegidos en otra sección: se muestran cerrados con un resumen y "Cambiar"
+  const doneSteps = (s1, s2) => { $('#step1').classList.toggle('is-done', !!s1); $('#step2').classList.toggle('is-done', !!s2); };
+  $$('[data-edit]').forEach(b => b.addEventListener('click', () => { b.closest('.step').classList.remove('is-done'); }));
+  $('#sumPeek').open = innerWidth > 1000;
   function refreshBooking(reset) {
     const c = load();
+    if (reset) preset = null;
+    doneSteps(preset?.llegada, preset?.hab);
     $('#done').hidden = true;
     if (reset) preset = null;
     if (c && preset?.again) {
@@ -793,6 +801,7 @@
     }
     preset = null;
     paintPeople(); paintChips(); update();
+    if ($('#step1').classList.contains('is-done') && $('#step2').classList.contains('is-done') && !f.form.hidden && !f.nom.value) setTimeout(() => f.nom.focus({ preventScroll: true }), 900);
   }
 
   /* ---------- Arranque ---------- */

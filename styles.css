@@ -703,3 +703,34 @@ em{font-family:var(--f-serif);font-style:italic;font-weight:500}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{height:auto}.reveal__sticky{position:relative;height:70vh}.reveal__frame{clip-path:none}
 }
+
+/* ---------- v3: sin repeticiones y reserva más corta ---------- */
+.cell--thermo{grid-column:span 2;flex-direction:row;align-items:center;justify-content:space-between;gap:18px}
+.cell--thermo .eyebrow{margin-bottom:8px}
+.cell--thermo .thermo__big{font-size:clamp(48px,5vw,76px)}
+.cell--thermo .thermo__big--warm{font-size:clamp(36px,3.6vw,54px)}
+.cell--thermo .thermo__sub{font-size:13.5px;margin-top:6px;max-width:210px}
+.cell--thermo .thermo__ico{width:34px;height:104px;flex:none;margin:0}
+.thermo__col--in{text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.thermo__col--in .eyebrow{flex-direction:row-reverse}
+.included{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 30px}
+.included li{font-size:13px;padding:7px 13px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-2);color:rgba(246,238,220,.86)}
+.included li:first-child{box-shadow:none;padding-left:0;color:var(--gold-soft);letter-spacing:.12em;text-transform:uppercase;font-size:11.5px}
+.roomservice--wide{display:flex;gap:clamp(20px,4vw,50px);align-items:center}
+.roomservice--wide .roomservice__cloche{flex:none;width:110px;height:84px;margin:0}
+.roomservice--wide>div>p:last-child{max-width:640px;color:var(--muted)}
+.step__sum{display:none}
+.step.is-done{gap:0}
+.step.is-done>:not(legend):not(.step__sum){display:none}
+.step.is-done .step__sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;color:rgba(246,238,220,.9)}
+.step.is-done legend b{background:var(--wa);color:#fff}
+.step__hint{font:500 12px var(--f-body);letter-spacing:.04em;text-transform:none;color:var(--muted);margin-left:auto}
+.summary__peek summary{cursor:pointer;list-style:none}
+.summary__peek summary::-webkit-details-marker{display:none}
+.summary__peek summary::after{content:"ver";margin-left:auto;font-size:11px;color:var(--muted)}
+.summary__peek[open] summary::after{content:"ocultar"}
+@media (max-width:640px){
+  .cell--thermo{grid-column:auto;flex-wrap:wrap}
+  .roomservice--wide{flex-direction:column;align-items:flex-start}
+  .roomservice--wide .roomservice__cloche{width:84px;height:64px}
+}
