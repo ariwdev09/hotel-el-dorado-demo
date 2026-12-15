@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body class="is-loading">
 
@@ -426,6 +426,8 @@
         <span class="tray__chev" aria-hidden="true"></span>
       </button>
       <div class="tray__body" id="trayBody">
+      <ul class="tray__list" id="trayList" aria-label="Platos en tu bandeja" hidden></ul>
+      <button type="button" class="link tray__clear" id="trayClear" hidden>Vaciar bandeja</button>
       <div class="tray__opts">
         <select id="trayMode" aria-label="¿Dónde lo quieres?">
           <option value="cuarto">A mi habitación</option>
@@ -704,6 +706,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="main.js?v=23"></script>
+  <script src="main.js?v=24"></script>
 </body>
 </html>

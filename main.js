@@ -22,11 +22,11 @@
 
   /* ---------- Datos (de ejemplo hasta que el hotel confirme) ---------- */
   const ROOMS = [
-    { id: 'simple', n: '201', name: 'Simple', price: 90, max: 1, bed: '1 cama de 1½ plaza', size: 'Ideal para el turno', img: U('1631049307264-da0ec9d70304'), desc: 'Para una persona que viene a trabajar: escritorio, cama temperada y silencio.' },
-    { id: 'matrimonial', n: '202', name: 'Matrimonial', price: 120, max: 2, bed: '1 cama de 2 plazas', size: 'Para dos', img: U('1765423587693-afd93c579a2d'), desc: 'Cama grande y temperada, para parejas o para quien quiere más espacio.' },
-    { id: 'doble', n: '203', name: 'Doble', price: 140, max: 2, bed: '2 camas de 1½ plaza', size: 'Para compañeros', img: U('1743410973740-153f463a74e0'), desc: 'Dos camas separadas: perfecta para dos compañeros de la misma guardia.' },
-    { id: 'triple', n: '204', name: 'Triple', price: 180, max: 3, bed: '3 camas', size: 'Cuadrillas y familias', img: U('1790774877815-5358d88f4c52'), desc: 'Tres camas en un solo cuarto, para cuadrillas pequeñas o familias de viaje.' },
-    { id: 'ejecutiva', n: '301', name: 'Ejecutiva', price: 160, max: 2, bed: '1 cama de 2 plazas', size: 'Para supervisores', img: U('1668260592478-a6513b0a690e'), desc: 'Más amplia, con mesa de trabajo y televisor grande. Pensada para visitas de empresa.' }
+    { id: 'simple', n: '201', name: 'Simple', price: 90, max: 1, bed: '1 cama de 1½ plaza', size: 'Ideal para el turno', img: U('1631049307264-da0ec9d70304'), more: [U('1576354302919-96748cb8299e'), U('1718894070114-6de0e98449a2')], desc: 'Para una persona que viene a trabajar: escritorio, cama temperada y silencio.' },
+    { id: 'matrimonial', n: '202', name: 'Matrimonial', price: 120, max: 2, bed: '1 cama de 2 plazas', size: 'Para dos', img: U('1765423587693-afd93c579a2d'), more: [U('1699979306075-1b4c943a3b16'), U('1584622650111-993a426fbf0a')], desc: 'Cama grande y temperada, para parejas o para quien quiere más espacio.' },
+    { id: 'doble', n: '203', name: 'Doble', price: 140, max: 2, bed: '2 camas de 1½ plaza', size: 'Para compañeros', img: U('1743410973740-153f463a74e0'), more: [U('1790774868320-64fd572a7aa7'), U('1587527901949-ab0341697c1e')], desc: 'Dos camas separadas: perfecta para dos compañeros de la misma guardia.' },
+    { id: 'triple', n: '204', name: 'Triple', price: 180, max: 3, bed: '3 camas', size: 'Cuadrillas y familias', img: U('1790774877815-5358d88f4c52'), more: [U('1781004672179-9790a9623a77')], desc: 'Tres camas en un solo cuarto, para cuadrillas pequeñas o familias de viaje.' },
+    { id: 'ejecutiva', n: '301', name: 'Ejecutiva', price: 160, max: 2, bed: '1 cama de 2 plazas', size: 'Para supervisores', img: U('1668260592478-a6513b0a690e'), more: [U('1771775528790-28d21016be3f'), U('1564540583246-934409427776')], desc: 'Más amplia, con mesa de trabajo y televisor grande. Pensada para visitas de empresa.' }
   ];
   const PLANS = {
     desayuno: { name: 'Con desayuno', add: 0 },
@@ -54,23 +54,23 @@
   const DISH = '<svg viewBox="0 0 48 48"><path d="M6 32h36M9 32a15 15 0 0 1 30 0M24 13v-3M21 10h6M4 36h40"/></svg>';
   const MENU = [
     { tab: 'Platos de fondo', items: [
-      { n: 'Lomo saltado', p: 30, d: 'Lomo al wok con cebolla, tomate y papas fritas. Con arroz.' },
+      { n: 'Lomo saltado', p: 30, d: 'Lomo al wok con cebolla, tomate y papas fritas. Con arroz.', img: U('1741243412570-9638a8a8daee', 300) },
       { n: 'Tallarines a la huancaína con lomo', p: 32, d: 'Pasta en crema de ají amarillo con lomo a la plancha.', img: U('1627207644206-a2040d60ecad', 300) },
-      { n: 'Carne a la plancha', p: 30, d: 'Corte de res con papas y ensalada.' }
+      { n: 'Carne a la plancha', p: 30, d: 'Corte de res con papas y ensalada.', img: U('1579366948929-444eb79881eb', 300) }
     ]},
     { tab: 'Piqueos y hamburguesas', items: [
       { n: 'Alitas BBQ', p: 26, d: 'Alitas en salsa barbacoa con papas. Para el partido.', img: U('1567620832903-9fc6debc209f', 300) },
       { n: 'Hamburguesa Queens', p: 22, d: 'Carne de res, queso, lechuga y tomate, con papas fritas.', img: U('1551782450-a2132b4ba21d', 300) }
     ]},
     { tab: 'Sopas', items: [
-      { n: 'Sopa del día', p: 17, d: 'Sopa caliente para el frío. Pregunta cuál hay hoy.' }
+      { n: 'Sopa del día', p: 17, d: 'Sopa caliente para el frío. Pregunta cuál hay hoy.', img: U('1605909388460-74ec8b204127', 300) }
     ]},
     { tab: 'Desayuno', items: [
       { n: 'Desayuno del huésped', p: 0, d: 'Incluido con tu cuarto. En Queens o en tu puerta.', img: U('1533987316049-f862f4a9af19', 300) }
     ]},
     { tab: 'Bebidas', items: [
       { n: 'Caliente (jarra)', p: 25, d: 'La bebida de la casa para el frío.', img: U('1542990253-0d0f5be5f0ed', 300) },
-      { n: 'Jugo de mango', p: 9, d: 'Natural, de los más pedidos.' }
+      { n: 'Jugo de mango', p: 9, d: 'Natural, de los más pedidos.', img: U('1623065422902-30a2d299bbe4', 300) }
     ]}
   ];
   // Horario de Queens (Google): [abre, cierra] en horas; domingo cerrado. Índice 0 = domingo.
@@ -440,17 +440,18 @@
   const roomsEl = $('#rooms');
   const tick = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
   roomsEl.innerHTML = ROOMS.map(r => `
-    <button type="button" class="room" role="radio" data-room="${r.id}" aria-checked="false" data-cursor="Elegir">
+    <article class="room" role="radio" tabindex="0" data-room="${r.id}" aria-checked="false" aria-label="Habitación ${r.name}" data-cursor="Elegir">
       <span class="fob" aria-hidden="true"><span class="fob__ring"></span><span class="fob__tag"><small>El</small><b>D</b></span></span>
-      <div class="room__img"><img src="${r.img}" alt="Habitación ${r.name} (foto de referencia)" loading="lazy" width="900" height="675"/>
-        <span class="room__badge">${r.size}</span><span class="room__tick">${tick}</span></div>
+      <div class="room__img"><img class="room__main" src="${r.img}" alt="Habitación ${r.name} (foto referencial)" loading="lazy" width="900" height="675"/>
+        <span class="room__badge">${r.size}</span><span class="room__tick">${tick}</span>
+        <span class="room__thumbs">${[r.img, ...(r.more || [])].map((src, i) => `<button type="button" class="thumb${i ? '' : ' is-on'}" data-src="${src}" aria-label="Ver foto ${i + 1} de ${r.name}"><img src="${src.replace('w=900', 'w=160')}" alt="" loading="lazy" width="160" height="120"/></button>`).join('')}</span></div>
       <div class="room__body">
         <h3>${r.name}</h3>
         <div class="room__meta"><span>${r.bed}</span><span>Hasta ${r.max} ${r.max > 1 ? 'personas' : 'persona'}</span></div>
         <p class="room__desc">${r.desc}</p>
         <div class="room__price"><span class="ingot"><b data-price="${r.id}"></b></span><small>por noche</small><span class="room__ref">referencial</span></div>
       </div>
-    </button>`).join('');
+    </article>`).join('');
   const paintRooms = () => {
     $$('.room').forEach(b => b.setAttribute('aria-checked', String(b.dataset.room === state.hab)));
     $$('.plan').forEach(b => b.setAttribute('aria-checked', String(b.dataset.plan === state.plan)));
@@ -459,7 +460,18 @@
     $('#pickedName').textContent = `${r.name} · ${PLANS[state.plan].name}`;
     $('#pickedPrice').innerHTML = `${soles(nightly(r, state.plan, 1))} por noche, 1 persona`;
   };
-  roomsEl.addEventListener('click', e => { const b = e.target.closest('.room'); if (b) { state.hab = b.dataset.room; paintRooms(); } });
+  roomsEl.addEventListener('click', e => {
+    const t = e.target.closest('.thumb');
+    if (t) { // cambiar la foto grande sin perder la selección
+      const card = t.closest('.room'), main = $('.room__main', card);
+      $$('.thumb', card).forEach(x => x.classList.toggle('is-on', x === t));
+      main.style.opacity = 0; setTimeout(() => { main.src = t.dataset.src; main.onload = () => { main.style.opacity = 1; }; }, 180);
+    }
+    const b = e.target.closest('.room'); if (b) { state.hab = b.dataset.room; paintRooms(); }
+  });
+  roomsEl.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('room')) { e.preventDefault(); state.hab = e.target.dataset.room; paintRooms(); }
+  });
   $('#plans').addEventListener('click', e => { const b = e.target.closest('.plan'); if (b) { state.plan = b.dataset.plan; paintRooms(); } });
   $('#pickedGo').addEventListener('click', () => { preset = { hab: state.hab, plan: state.plan }; });
   paintRooms();
@@ -514,17 +526,27 @@
       return `<article class="dish" style="--i:${k}">
         <div class="dish__img">${d.img ? `<img src="${d.img}" alt="${d.n} (foto de referencia)" loading="lazy" width="300" height="250"/>` : DISH}</div>
         <div><h4>${d.n}<span>${d.p ? soles(d.p) : 'Incluido'}</span></h4><p>${d.d}</p>${d.src ? `<p><small>${d.src}</small></p>` : ''}</div>
-        <button type="button" class="add${q ? ' is-on' : ''}" data-add="${k}" aria-label="Agregar ${d.n} a la bandeja">${q ? '×' + q : '+'}</button>
+        ${q ? `<div class="qty"><button type="button" data-sub="${k}" aria-label="Quitar un ${d.n}">−</button><b aria-live="polite">${q}</b><button type="button" data-add="${k}" aria-label="Agregar otro ${d.n}">+</button></div>`
+            : `<button type="button" class="add" data-add="${k}" aria-label="Agregar ${d.n} a la bandeja">+</button>`}
       </article>`;
     }).join('');
   };
   tabsEl.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) paintMenu(+t.dataset.tab); });
+  // Cambia la cantidad de un plato (delta +1 / −1). Si llega a 0, sale de la bandeja.
+  const setQty = (name, price, delta) => {
+    const it = tray.get(name) || { p: price, q: 0 };
+    it.q = Math.max(0, it.q + delta);
+    if (it.q) tray.set(name, it); else tray.delete(name);
+    paintMenu(tabNow); paintTray();
+  };
+  const openTray = () => { $('#tray').dataset.open = 'true'; $('#trayHead').setAttribute('aria-expanded', 'true'); };
   cartaEl.addEventListener('click', e => {
-    const b = e.target.closest('[data-add]'); if (!b) return;
-    const d = MENU[tabNow].items[+b.dataset.add];
-    const it = tray.get(d.n) || { p: d.p, q: 0 }; it.q++; tray.set(d.n, it);
-    paintMenu(tabNow); paintTray(); $('#tray').dataset.open = 'true'; $('#trayHead').setAttribute('aria-expanded', 'true');
-    const nb = $(`[data-add="${b.dataset.add}"]`, cartaEl); nb.classList.add('is-pop'); setTimeout(() => nb.classList.remove('is-pop'), 250);
+    const b = e.target.closest('[data-add], [data-sub]'); if (!b) return;
+    const k = +(b.dataset.add ?? b.dataset.sub), d = MENU[tabNow].items[k];
+    setQty(d.n, d.p, b.dataset.add !== undefined ? 1 : -1);
+    if (b.dataset.add !== undefined) openTray();
+    const nb = $(`.dish:nth-child(${k + 1}) .qty b, .dish:nth-child(${k + 1}) .add`, cartaEl);
+    if (nb) { nb.classList.add('is-pop'); setTimeout(() => nb.classList.remove('is-pop'), 250); }
   });
   paintMenu(0);
   const tMode = $('#trayMode'), tRoom = $('#trayRoom'), tPeople = $('#trayPeople'), tTime = $('#trayTime');
@@ -533,10 +555,23 @@
     const items = [...tray.values()], q = items.reduce((a, b) => a + b.q, 0), tot = items.reduce((a, b) => a + b.q * b.p, 0);
     $('#trayCount').textContent = q ? `${q} ${q > 1 ? 'platos' : 'plato'}` : 'Vacía: toca + en la carta';
     $('#trayTotal').innerHTML = q ? `Total aprox. ${soles(tot)}` : 'o elige "Reservar mesa"';
+    const list = $('#trayList');
+    list.hidden = !q; $('#trayClear').hidden = !q;
+    list.innerHTML = [...tray.entries()].map(([n, it]) => `<li>
+      <span class="tray__name">${n}</span>
+      <span class="qty qty--sm"><button type="button" data-tsub="${n}" aria-label="Quitar un ${n}">−</button><b>${it.q}</b><button type="button" data-tadd="${n}" aria-label="Agregar otro ${n}">+</button></span>
+      <span class="tray__sub">${it.p ? soles(it.p * it.q) : 'Incluido'}</span>
+      <button type="button" class="tray__del" data-tdel="${n}" aria-label="Quitar ${n} de la bandeja">×</button></li>`).join('');
     const m = tMode.value;
     tRoom.hidden = m !== 'cuarto'; tPeople.hidden = m !== 'reserva' && m !== 'mesa'; tTime.hidden = m !== 'reserva';
   }
   tMode.addEventListener('change', paintTray);
+  $('#trayList').addEventListener('click', e => {
+    const b = e.target.closest('[data-tadd], [data-tsub], [data-tdel]'); if (!b) return;
+    const n = b.dataset.tadd || b.dataset.tsub || b.dataset.tdel, it = tray.get(n); if (!it) return;
+    setQty(n, it.p, b.dataset.tadd ? 1 : b.dataset.tsub ? -1 : -it.q);
+  });
+  $('#trayClear').addEventListener('click', () => { tray.clear(); paintMenu(tabNow); paintTray(); });
   // En celular la bandeja se abre y se cierra tocando su cabecera
   $('#trayHead').addEventListener('click', () => {
     const t = $('#tray'), open = t.dataset.open !== 'true';
@@ -554,10 +589,10 @@
     if (m === 'cuarto') L.push(`Para: mi habitación ${tRoom.value.trim()} del Hotel El Dorado`);
     if (m === 'mesa') L.push(`Para comer en Queens${tPeople.value ? `, somos ${tPeople.value}` : ''}`);
     if (m === 'llevar') L.push('Para llevar');
-    if (m === 'reserva') L.push(`Mesa para ${tPeople.value} personas a las ${tTime.value}`);
+    if (m === 'reserva') { const [hh, mm] = tTime.value.split(':').map(Number); L.push(`Mesa para ${tPeople.value} ${+tPeople.value === 1 ? 'persona' : 'personas'} a las ${(hh % 12) || 12}:${pad(mm)} ${hh < 12 ? 'a. m.' : 'p. m.'}`); }
     L.push('', 'Enviado desde la web del hotel.');
     openWA(L.join('\n'));
-    tray.clear(); paintMenu(tabNow); paintTray(); $('#trayCount').textContent = 'Pedido enviado a WhatsApp';
+    tray.clear(); paintMenu(tabNow); paintTray(); $('#trayCount').textContent = 'Pedido enviado a WhatsApp'; $('#trayTotal').textContent = 'Puedes armar otro cuando quieras';
   });
 
   /* =========================================================
